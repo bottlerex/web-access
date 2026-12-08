@@ -209,7 +209,7 @@ Proxy 持续运行，不建议主动停止——重启后需要在浏览器中�
 ⚠️ **共享 Proxy 限制（并行时强制）**：
 - **禁止**任何子 Agent 执行 `pkill -f cdp-proxy.mjs` 或切换浏览器（`--browser` 参数）——会连带终止其他子 Agent 正在用的 Proxy
 - **多帳號 spider 隔離**：並行子 Agent 若需發出 kill 信號（如終止自身創建的輔助進程），MUST 用精確 PID（`kill <pid>`）而非 pattern kill（`pkill -f <pattern>`）——pattern kill 會誤殺其他子 Agent 正在使用的同名進程。每個子 Agent MUST 記錄自身啟動的輔助進程 PID，不依賴 pattern 清理。
-- **并行上限 ≤9**（rules/01 §0 层硬闸门）
+- **并行上限 ≤9**
 - 密集并行打开大量 tab 可能触发反爬风控（帐号级共享状态），批次建议 ≤5 个子 Agent
 
 ⚠️ **Worker / concurrent tab 上限**：同一 session 最多同時開啟 **3 個** CDP worker（含主 Agent 自身）；超過易觸發瀏覽器反爬機制或 Proxy 連線不穩。超出需求時，排隊序列執行而非繼續並行。
