@@ -1,0 +1,21 @@
+# Reviewer allowlist (single source of truth) for the review gates:
+#   - .github/workflows/ci.yml  (gpt-review-gate)
+#   - scripts/verify-deploy-commit.sh
+# One identity per line; lines starting with '#' are comments.
+# Matching: NFC-normalized, outer-whitespace stripped, exact and case-sensitive
+# (no '@' stripping, no casefold).
+# SECURITY: both gates read this file from the BASE (PR base.sha in CI, the merge
+# commit's first parent at deploy), never from the PR under review, so a PR cannot
+# add itself to this list.
+gemini-4-argon-high
+claude-sonnet-5.5-subagent
+claude-opus-5.5-main
+claude-sonnet-5.5-main
+claude-opus-5.5-subagent
+# Legacy names kept so existing PRs / re-deploys stay valid.
+Ada
+Hopper
+Socrates
+Turing
+pr_manager/GPT-5
+test_engineer/GPT-5
